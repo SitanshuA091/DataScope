@@ -6,7 +6,7 @@
   --background: #f8fafc;
   --foreground: #0f172a;
   --surface: #ffffff;
-  --glow-1: rgb(203 213 225 / 0.34);
+  --glow-1: rgba(142, 146, 151, 0.34);
   --glow-2: rgb(226 232 240 / 0.25);
   --glow-3: rgb(203 213 225 / 0.18);
   --font-ui: "DM Sans", ui-sans-serif, system-ui, -apple-system,
@@ -19,7 +19,7 @@
 
 .dark {
   color-scheme: dark;
-  --background: #1c1e22;
+  --background: #35373b;
   --foreground: #e8e9eb;
   --surface: #25282d;
   --glow-1: rgb(203 213 225 / 0.075);
