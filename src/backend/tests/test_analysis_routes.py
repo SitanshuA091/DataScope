@@ -320,9 +320,7 @@ def test_list_analysis_run_history_scopes_to_current_user(monkeypatch) -> None:
         fake_list_analysis_runs_for_dataset,
     )
 
-    response = TestClient(app).get(
-        f"/api/v1/datasets/{DATASET_ID}/analysis-runs"
-    )
+    response = TestClient(app).get(f"/api/v1/datasets/{DATASET_ID}/analysis-runs")
 
     assert response.status_code == 200
     assert captured == {"user_id": USER_ID, "dataset_id": DATASET_ID}
@@ -1015,8 +1013,7 @@ def test_cancel_analysis_run_marks_pending_and_running_executions_cancelled(
     )
 
     statuses = {
-        execution.tool_name: execution.status
-        for execution in cancelled.tool_executions
+        execution.tool_name: execution.status for execution in cancelled.tool_executions
     }
     assert cancelled.status == "cancelled"
     assert cancelled.completed_at is not None

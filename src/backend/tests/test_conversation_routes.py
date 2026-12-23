@@ -263,9 +263,7 @@ def test_question_usage_scopes_to_current_user(monkeypatch) -> None:
         fake_get_question_usage,
     )
 
-    response = TestClient(app).get(
-        f"/api/v1/datasets/{DATASET_ID}/question-usage"
-    )
+    response = TestClient(app).get(f"/api/v1/datasets/{DATASET_ID}/question-usage")
 
     assert response.status_code == 200
     assert captured == {
@@ -328,7 +326,9 @@ def test_chat_with_dataset_successful_flow(monkeypatch) -> None:
         captured["agent_kwargs"] = kwargs
         plan = AgentPlan(
             intent="High-level overview",
-            tools=[ToolCallPlan(name="high_level", reason="Need overview", arguments={})],
+            tools=[
+                ToolCallPlan(name="high_level", reason="Need overview", arguments={})
+            ],
         )
         interpretation = AnalysisInterpretation(
             answer="The dataset has 100 rows and 5 columns.",
