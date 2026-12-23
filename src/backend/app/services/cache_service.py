@@ -36,12 +36,7 @@ def build_analysis_cache_key(
         default=str,
     )
 
-    raw_key = (
-        f"{dataset_version_id}:"
-        f"{tool_name}:"
-        f"{tool_version}:"
-        f"{normalized_arguments}"
-    )
+    raw_key = f"{dataset_version_id}:{tool_name}:{tool_version}:{normalized_arguments}"
 
     digest = hashlib.sha256(raw_key.encode("utf-8")).hexdigest()
     return f"analysis:{digest}"

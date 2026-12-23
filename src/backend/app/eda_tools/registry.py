@@ -35,7 +35,9 @@ def analyze_file_qa(
     columns: list[str] | None = None,
     **_kwargs: Any,
 ) -> dict[str, object]:
-    cols = [c for c in columns if c in frame.columns] if columns else list(frame.columns)
+    cols = (
+        [c for c in columns if c in frame.columns] if columns else list(frame.columns)
+    )
     sub = frame[cols] if cols else frame
     return {
         "tool": "file_qa",
@@ -129,14 +131,10 @@ def run_tool(
     tool = get_tool(name)
     sig = inspect.signature(tool.function)
     has_var_keyword = any(
-        param.kind == inspect.Parameter.VAR_KEYWORD
-        for param in sig.parameters.values()
+        param.kind == inspect.Parameter.VAR_KEYWORD for param in sig.parameters.values()
     )
     if has_var_keyword:
         filtered_kwargs = kwargs
     else:
-        filtered_kwargs = {
-            k: v for k, v in kwargs.items()
-            if k in sig.parameters
-        }
+        filtered_kwargs = {k: v for k, v in kwargs.items() if k in sig.parameters}
     return tool.function(frame, **filtered_kwargs)

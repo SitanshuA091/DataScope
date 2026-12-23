@@ -7,7 +7,6 @@ import structlog
 
 from app.core.config import settings
 
-
 _is_configured = False
 
 

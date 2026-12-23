@@ -3,6 +3,7 @@
 Coordinates context retrieval, tool planning, analysis execution, grounded
 interpretation, and optional conversation persistence.
 """
+
 from __future__ import annotations
 
 from io import BytesIO
@@ -22,14 +23,14 @@ from app.agent.contracts import (
 from app.agent.interpreter import AgentInterpreter
 from app.agent.planner import AgentPlanner
 from app.db.models.analysis_run import AnalysisRun
-from app.services.cache_service import get_cached_result, set_cached_result
-from app.services.storage_service import download_bytes
 from app.services.analysis_service import (
     build_analysis_cache_key,
     create_analysis_run,
 )
+from app.services.cache_service import get_cached_result, set_cached_result
 from app.services.context_service import save_message
 from app.services.dataset_service import get_dataset_overview
+from app.services.storage_service import download_bytes
 
 
 def _parse_dataset_file(
@@ -66,9 +67,7 @@ def _parse_dataset_file(
             clean = s.dropna()
             col_summary["min"] = None if clean.empty else float(clean.min())
             col_summary["max"] = None if clean.empty else float(clean.max())
-            col_summary["mean"] = (
-                None if clean.empty else round(float(clean.mean()), 3)
-            )
+            col_summary["mean"] = None if clean.empty else round(float(clean.mean()), 3)
         else:
             col_summary["unique_count"] = int(s.nunique(dropna=True))
             top_vals = s.value_counts().head(5).to_dict()
@@ -179,7 +178,9 @@ class AnalysisAgentOrchestrator:
                 plan=plan,
                 assistant_message=assistant_message,
                 user_message_id=user_message_record.id if user_message_record else None,
-                assistant_message_id=clarification_record.id if clarification_record else None,
+                assistant_message_id=clarification_record.id
+                if clarification_record
+                else None,
             )
 
         eda_tools = [tool for tool in plan.tools if tool.name != "file_qa"]
@@ -240,7 +241,9 @@ class AnalysisAgentOrchestrator:
                 interpretation=interpretation,
                 assistant_message=assistant_message,
                 user_message_id=user_message_record.id if user_message_record else None,
-                assistant_message_id=assistant_message_record.id if assistant_message_record else None,
+                assistant_message_id=assistant_message_record.id
+                if assistant_message_record
+                else None,
             )
 
         run = create_analysis_run(
@@ -255,8 +258,7 @@ class AnalysisAgentOrchestrator:
                 for tool in eda_tools
             ],
             include_plots=any(
-                bool(tool.arguments.get("include_plots"))
-                for tool in eda_tools
+                bool(tool.arguments.get("include_plots")) for tool in eda_tools
             ),
         )
         interpretation = self.interpreter.interpret(
@@ -304,7 +306,9 @@ class AnalysisAgentOrchestrator:
             interpretation=interpretation,
             assistant_message=assistant_message,
             user_message_id=user_message_record.id if user_message_record else None,
-            assistant_message_id=assistant_message_record.id if assistant_message_record else None,
+            assistant_message_id=assistant_message_record.id
+            if assistant_message_record
+            else None,
         )
 
 

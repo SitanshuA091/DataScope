@@ -10,7 +10,6 @@ from app.core.config import settings
 from app.db.session import engine
 from app.services.cache_service import get_redis_client
 
-
 router = APIRouter(tags=["Health"])
 
 

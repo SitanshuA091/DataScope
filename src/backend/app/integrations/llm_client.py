@@ -16,8 +16,7 @@ class LLMClient(Protocol):
         model: str,
         messages: list[dict[str, str]],
         temperature: float = 0.0,
-    ) -> dict[str, Any]:
-        ...
+    ) -> dict[str, Any]: ...
 
     def complete_text(
         self,
@@ -25,8 +24,7 @@ class LLMClient(Protocol):
         model: str,
         messages: list[dict[str, str]],
         temperature: float = 0.2,
-    ) -> str:
-        ...
+    ) -> str: ...
 
 
 def _configure_provider_env() -> None:

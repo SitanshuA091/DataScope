@@ -105,7 +105,9 @@ def _suspicious_values(frame: pd.DataFrame) -> dict[str, list[dict[str, object]]
         if empty_count:
             empty_strings.append({"column": str(column), "count": empty_count})
         if whitespace_count:
-            whitespace_strings.append({"column": str(column), "count": whitespace_count})
+            whitespace_strings.append(
+                {"column": str(column), "count": whitespace_count}
+            )
 
     numeric = frame.select_dtypes(include="number")
     for column in numeric.columns:

@@ -1,4 +1,5 @@
 """Planner that selects controlled EDA tools for a user question."""
+
 from __future__ import annotations
 
 from typing import Any
@@ -33,9 +34,7 @@ def _validate_tool_arguments(
 
         columns = tool.arguments.get("columns")
         if columns is not None:
-            missing = [
-                column for column in columns if column not in available_columns
-            ]
+            missing = [column for column in columns if column not in available_columns]
             if missing:
                 raise AgentPlanningError(
                     "The planner selected columns that are not in the dataset.",

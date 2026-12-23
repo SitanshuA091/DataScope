@@ -63,9 +63,7 @@ def _column_overview(frame: pd.DataFrame) -> list[dict[str, object]]:
             ),
             "unique_count": int(frame[column].nunique(dropna=True)),
             "unique_percent": (
-                float(frame[column].nunique(dropna=True) / rows * 100)
-                if rows
-                else 0.0
+                float(frame[column].nunique(dropna=True) / rows * 100) if rows else 0.0
             ),
         }
         for column in frame.columns

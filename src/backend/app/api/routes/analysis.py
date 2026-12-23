@@ -49,10 +49,7 @@ def create_dataset_analysis(
         db=db,
         user_id=current_user.id,
         dataset_id=dataset_id,
-        tools=[
-            tool.model_dump(mode="json")
-            for tool in payload.tools
-        ],
+        tools=[tool.model_dump(mode="json") for tool in payload.tools],
         include_plots=payload.include_plots,
     )
 

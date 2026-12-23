@@ -74,9 +74,7 @@ def list_workspace_dataset_versions(
             DatasetListItem(
                 dataset=DatasetResponse.model_validate(dataset),
                 current_version=(
-                    DatasetVersionResponse.model_validate(
-                        dataset.current_version
-                    )
+                    DatasetVersionResponse.model_validate(dataset.current_version)
                     if dataset.current_version is not None
                     else None
                 ),

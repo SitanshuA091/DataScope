@@ -27,9 +27,7 @@ def get_or_create_google_user(
 ) -> User:
     normalized_email = email.strip().lower()
 
-    user = db.scalar(
-        select(User).where(User.google_sub == google_sub)
-    )
+    user = db.scalar(select(User).where(User.google_sub == google_sub))
 
     if user is not None:
         _update_google_user(
@@ -62,9 +60,7 @@ def get_or_create_google_user(
     except IntegrityError:
         db.rollback()
 
-        existing_user = db.scalar(
-            select(User).where(User.google_sub == google_sub)
-        )
+        existing_user = db.scalar(select(User).where(User.google_sub == google_sub))
 
         if existing_user is None:
             raise

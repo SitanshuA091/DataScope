@@ -1,4 +1,5 @@
 """Strict contracts for agent planning and interpretation."""
+
 from __future__ import annotations
 
 from typing import Any, Literal
@@ -48,9 +49,7 @@ class ToolCallPlan(BaseModel):
             if not isinstance(columns, list):
                 raise ValueError("columns must be a list of column names")
             normalized["columns"] = [
-                str(column).strip()
-                for column in columns
-                if str(column).strip()
+                str(column).strip() for column in columns if str(column).strip()
             ]
         return normalized
 

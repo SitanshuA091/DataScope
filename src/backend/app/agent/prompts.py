@@ -1,4 +1,5 @@
 """Prompt builders for the dataset analysis agent."""
+
 from __future__ import annotations
 
 import json
@@ -98,11 +99,10 @@ def _tool_context_payload(plan: dict[str, Any]) -> list[dict[str, Any]]:
     ]
 
 
-def _recent_history(history: list[ConversationTurn], *, limit: int = 8) -> list[dict[str, str]]:
-    return [
-        turn.model_dump()
-        for turn in history[-limit:]
-    ]
+def _recent_history(
+    history: list[ConversationTurn], *, limit: int = 8
+) -> list[dict[str, str]]:
+    return [turn.model_dump() for turn in history[-limit:]]
 
 
 def build_planner_messages(
@@ -158,8 +158,10 @@ def build_file_qa_messages(
         "question": question,
         "parsed_file": parsed_file,
     }
-    messages.append({
-        "role": "user",
-        "content": json.dumps(payload, default=str),
-    })
+    messages.append(
+        {
+            "role": "user",
+            "content": json.dumps(payload, default=str),
+        }
+    )
     return messages

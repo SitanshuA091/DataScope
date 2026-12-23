@@ -109,8 +109,7 @@ def analyze_relationships(
     selected = _validate_columns(frame, columns)
     scoped = frame[selected]
     numeric_columns = [
-        str(column)
-        for column in scoped.select_dtypes(include="number").columns
+        str(column) for column in scoped.select_dtypes(include="number").columns
     ]
     categorical_columns = [
         str(column)

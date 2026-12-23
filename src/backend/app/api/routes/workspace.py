@@ -9,8 +9,8 @@ from sqlalchemy.orm import Session
 from app.api.deps import get_current_user, get_db
 from app.db.models.user import User
 from app.schemas.workspace import (
-    WorkspaceCreate,
     WorkspaceConversationSummary,
+    WorkspaceCreate,
     WorkspaceDetailResponse,
     WorkspaceListResponse,
     WorkspaceResponse,
@@ -59,8 +59,7 @@ def list_user_workspaces(
 
     return WorkspaceListResponse(
         workspaces=[
-            WorkspaceResponse.model_validate(workspace)
-            for workspace in workspaces
+            WorkspaceResponse.model_validate(workspace) for workspace in workspaces
         ]
     )
 

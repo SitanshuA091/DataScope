@@ -37,7 +37,10 @@ def _describe_series(series: pd.Series) -> dict[str, Any]:
 def _numeric_details(series: pd.Series) -> dict[str, Any]:
     clean = series.dropna()
     if clean.empty:
-        return {"quantiles": {}, "outliers": {"count": 0, "lower_bound": None, "upper_bound": None}}
+        return {
+            "quantiles": {},
+            "outliers": {"count": 0, "lower_bound": None, "upper_bound": None},
+        }
 
     q1 = clean.quantile(0.25)
     q3 = clean.quantile(0.75)
@@ -122,7 +125,9 @@ def analyze_columns(
             "inferred_type": kind,
             "row_count": len(series),
             "missing_count": missing_count,
-            "missing_percent": float(series.isna().mean() * 100) if len(series) else 0.0,
+            "missing_percent": float(series.isna().mean() * 100)
+            if len(series)
+            else 0.0,
             "unique_count": int(series.nunique(dropna=True)),
             "cardinality_ratio": (
                 float(series.nunique(dropna=True) / len(series)) if len(series) else 0.0

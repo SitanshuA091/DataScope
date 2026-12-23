@@ -155,8 +155,7 @@ def upload_dataset(
 
     version_number = _next_version_number(db, dataset.id)
     storage_key = (
-        f"datasets/{workspace_id}/{dataset.id}/"
-        f"v{version_number}-{uuid4()}.csv"
+        f"datasets/{workspace_id}/{dataset.id}/v{version_number}-{uuid4()}.csv"
     )
     checksum = sha256(content).hexdigest()
 

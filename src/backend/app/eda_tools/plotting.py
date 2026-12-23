@@ -18,7 +18,9 @@ def _artifact_path(artifact_dir: Path | str, prefix: str) -> Path:
     return directory / f"{prefix}_{uuid4().hex}.png"
 
 
-def _finish_plot(path: Path, title: str, columns: list[str], kind: str) -> dict[str, object]:
+def _finish_plot(
+    path: Path, title: str, columns: list[str], kind: str
+) -> dict[str, object]:
     plt.tight_layout()
     plt.savefig(path, dpi=140, bbox_inches="tight")
     plt.close()

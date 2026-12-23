@@ -241,10 +241,7 @@ def _artifact_storage_key(
     execution: ToolExecution,
     path: Path,
 ) -> str:
-    return (
-        f"artifacts/{run.workspace_id}/{run.id}/"
-        f"{execution.id}/{path.name}"
-    )
+    return f"artifacts/{run.workspace_id}/{run.id}/{execution.id}/{path.name}"
 
 
 def _artifact_type(payload: dict[str, Any]) -> str:
@@ -392,7 +389,9 @@ def _artifact_from_payload(
     tool_name: str | None,
 ) -> dict[str, Any]:
     storage_key = payload.get("storage_key") or payload.get("path")
-    mime_type = payload.get("mime_type") or payload.get("mime") or "application/octet-stream"
+    mime_type = (
+        payload.get("mime_type") or payload.get("mime") or "application/octet-stream"
+    )
     artifact_type = (
         payload.get("artifact_type")
         or payload.get("kind")
@@ -468,9 +467,7 @@ def list_analysis_artifacts(
         analysis_run_id=analysis_run_id,
     )
     persisted = list(
-        db.scalars(
-            select(Artifact).where(Artifact.analysis_run_id == run.id)
-        )
+        db.scalars(select(Artifact).where(Artifact.analysis_run_id == run.id))
     )
     result_lookup = _result_artifact_lookup(run)
     artifacts: list[dict[str, Any]] = []
@@ -833,7 +830,10 @@ def execute_analysis_run(
                 cache_key=execution.cache_key,
                 current_execution_id=execution.id,
             )
-            if cached_execution is not None and cached_execution.result_json is not None:
+            if (
+                cached_execution is not None
+                and cached_execution.result_json is not None
+            ):
                 completed = _now()
                 _mark_execution_cached(
                     execution=execution,

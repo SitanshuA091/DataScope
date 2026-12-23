@@ -12,7 +12,6 @@ from app.integrations.oauth_client import create_oauth_client, parse_google_user
 from app.schemas.auth import CurrentUserResponse
 from app.services.auth_service import get_or_create_google_user
 
-
 router = APIRouter(prefix="/auth", tags=["Authentication"])
 
 oauth = create_oauth_client(settings)

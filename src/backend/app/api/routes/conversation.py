@@ -116,9 +116,7 @@ def list_dataset_messages(
 
     return MessageListResponse(
         conversation=ConversationResponse.model_validate(conversation),
-        messages=[
-            MessageResponse.model_validate(message) for message in messages
-        ],
+        messages=[MessageResponse.model_validate(message) for message in messages],
     )
 
 
@@ -192,9 +190,7 @@ def chat_with_dataset(
     )
 
     user_msg = (
-        db.get(Message, result.user_message_id)
-        if result.user_message_id
-        else None
+        db.get(Message, result.user_message_id) if result.user_message_id else None
     )
     asst_msg = (
         db.get(Message, result.assistant_message_id)

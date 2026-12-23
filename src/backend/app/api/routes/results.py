@@ -46,10 +46,7 @@ def list_dataset_analysis_runs(
         dataset_id=dataset_id,
     )
     return AnalysisRunHistoryResponse(
-        analysis_runs=[
-            AnalysisRunHistoryItem.model_validate(run)
-            for run in runs
-        ]
+        analysis_runs=[AnalysisRunHistoryItem.model_validate(run) for run in runs]
     )
 
 
@@ -87,8 +84,7 @@ def get_run_artifacts(
     )
     return AnalysisArtifactListResponse(
         artifacts=[
-            AnalysisArtifactResponse.model_validate(artifact)
-            for artifact in artifacts
+            AnalysisArtifactResponse.model_validate(artifact) for artifact in artifacts
         ]
     )
 
