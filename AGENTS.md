@@ -17,6 +17,6 @@
 ### LOCAL SETUP COMMANDS
 - src/backend -uv run alembic upgrade head (only to create/update tables currently tables are created no need to run)
 - (root) docker compose up -d redis.
-- (src/backend) uv run uvicorn app.main:app --reload and the frontend with 
+- (src/backend) uv run uvicorn app.main:app --reload
 - (src/backend) uv run celery -A app.workers.celery_app:celery_app worker --loglevel=info --pool=solo
 - (src/frontend) npm run dev
